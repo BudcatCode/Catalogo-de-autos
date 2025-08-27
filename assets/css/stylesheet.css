@@ -1,0 +1,175 @@
+/* -------------------- RESET -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #004a80;
+    /* azul principal */
+    --bg: #ffffff;
+    --muted: #f4f6f8;
+    --text: #222;
+    --border: #dcdfe3;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* -------------------- GRID LAYOUT -------------------- */
+.container {
+  display: grid;
+  grid-template-areas:
+    "nav"
+    "filtros"
+    "main"
+    "footer";
+  grid-template-rows: auto auto 1fr auto; /* 👈 el main ocupa el espacio restante */
+  height: 100vh; /* 👈 pantalla completa */
+}
+
+/* -------------------- NAV -------------------- */
+nav {
+    grid-area: nav;
+    background-color: var(--primary);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+nav h2 {
+    font-weight: 700;
+}
+
+nav .menu {
+    display: none;
+}
+
+nav .hamburguesa {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* -------------------- FILTROS -------------------- */
+.filtros {
+    grid-area: filtros;
+    background: var(--muted);
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.filtros select {
+    padding: 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+}
+
+/* -------------------- MAIN (cards del primer diseño) -------------------- */
+.main-content {
+    grid-area: main;
+    display: grid;
+    overflow-y: auto;
+    gap: 1rem;
+    padding: 1rem;
+    grid-template-columns: 1fr;
+}
+
+.product {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.product h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.product button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+    grid-area: footer;
+    background-color: #032e5f;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 14px;
+}
+
+footer .social {
+    margin-bottom: 0.5rem;
+}
+
+footer .social a {
+    margin: 0 0.25rem;
+    font-size: 18px;
+}
+
+/* -------------------- MEDIA QUERY (DESKTOP) -------------------- */
+@media (min-width: 576px) {
+    .container {
+        grid-template-areas:
+            "nav filtros"
+            "nav main"
+            "footer main";
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    nav {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    nav .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    nav .hamburguesa {
+        display: none;
+    }
+
+    .main-content {
+        grid-template-columns: repeat(4, 1fr);
+
+    }
+}
